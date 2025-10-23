@@ -1,4 +1,3 @@
-import { memo } from 'react'
 import React, { memo } from 'react'
 import { useTheme } from 'next-themes'
 import { APP_LOGO_URL, APP_LOGO_ALT, APP_LOGO_DARK_URL } from '@/lib/branding'
