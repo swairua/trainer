@@ -103,15 +103,6 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            <Card className="border-border flex items-center gap-3">
-              <img loading="lazy" src="https://source.unsplash.com/800x600/?healthy+food,smoothie" alt="Nutrition" className="w-28 h-20 object-cover rounded-l-md" onError={handleImgError} />
-              <CardContent>
-                <CardTitle className="text-base">Fuel & Recovery</CardTitle>
-                <CardDescription className="text-sm">Nutrition tips and recovery suggestions to help you get the most from your sessions.</CardDescription>
-              </CardContent>
-            </Card>
-
-            <div className="text-xs text-muted-foreground">Images hotlinked from <a className="underline" href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a></div>
           </div>
         </section>
       </main>
