@@ -149,24 +149,26 @@ const Home: React.FC = () => {
           </Card>
         </div>
 
-        <h2 className="text-2xl font-bold mb-4">What clients say</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <h2 className="text-2xl font-bold mb-4">Community & success</h2>
+        <p className="text-sm text-muted-foreground mb-4">Join a growing community of fitness seekers and certified trainers. Our platform helps people find tailored coaching, track progress, and achieve measurable results — from weight loss to strength gains and improved flexibility. Trainers share real plans and measurable milestones so you can see progress every step of the way.</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <Card>
             <CardContent>
-              <div className="font-semibold">Jane C.</div>
-              <div className="text-sm text-muted-foreground mt-2">"Found a great trainer in my neighbourhood. Booking and payment were seamless."</div>
+              <div className="text-2xl font-bold">12k+</div>
+              <div className="text-sm text-muted-foreground mt-1">Bookings made</div>
             </CardContent>
           </Card>
           <Card>
             <CardContent>
-              <div className="font-semibold">Paul M.</div>
-              <div className="text-sm text-muted-foreground mt-2">"The service made it easy to compare rates and availability. Highly recommend."</div>
+              <div className="text-2xl font-bold">4.8/5</div>
+              <div className="text-sm text-muted-foreground mt-1">Average rating</div>
             </CardContent>
           </Card>
           <Card>
             <CardContent>
-              <div className="font-semibold">Asha K.</div>
-              <div className="text-sm text-muted-foreground mt-2">"Trainer profiles are detailed and helped me choose the right coach for my goals."</div>
+              <div className="text-2xl font-bold">3k+</div>
+              <div className="text-sm text-muted-foreground mt-1">Certified trainers</div>
             </CardContent>
           </Card>
         </div>
