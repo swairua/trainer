@@ -16,6 +16,7 @@ interface AdminSidebarProps {
 const ITEMS: MenuItem[] = [
   { key: 'overview', label: 'Overview', icon: <Users className="h-4 w-4" /> },
   { key: 'users', label: 'Users', icon: <Users className="h-4 w-4" /> },
+  { key: 'user-analysis', label: 'User analysis', icon: <Users className="h-4 w-4" /> },
   { key: 'approvals', label: 'Approvals', icon: <UserCheck className="h-4 w-4" /> },
   { key: 'disputes', label: 'Disputes', icon: <AlertCircle className="h-4 w-4" /> },
   { key: 'issues', label: 'Issues', icon: <MessageSquare className="h-4 w-4" /> },
