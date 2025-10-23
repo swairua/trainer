@@ -578,6 +578,8 @@ export const AdminDashboard: React.FC = () => {
   }, [payoutsFiltered])
   const [categories, setCategories] = useState<any[]>([])
   const [users, setUsers] = useState<any[]>([])
+  const [contacts, setContacts] = useState<any[]>([])
+  const [contactForm, setContactForm] = useState({ name: '', phone: '', user_type: 'client' })
   const [catForm, setCatForm] = useState({ name: '', icon: '', description: '' })
   const [catLoading, setCatLoading] = useState(false)
 
@@ -730,6 +732,15 @@ export const AdminDashboard: React.FC = () => {
           console.warn('Failed to load users from user_profiles', err)
           setUsers([])
           setAdminApiAvailable(false)
+        }
+
+        // Contacts (separate list of external contacts)
+        try {
+          const { data: contactsData } = await supabase.from('contacts').select('*').order('created_at', { ascending: false })
+          setContacts(Array.isArray(contactsData) ? contactsData : [])
+        } catch (err) {
+          console.warn('Failed to load contacts', err)
+          setContacts([])
         }
 
         // Categories
@@ -2040,6 +2051,7 @@ export const AdminDashboard: React.FC = () => {
                 <TabsContent value="promotions">{renderPromotions()}</TabsContent>
                 <TabsContent value="payouts">{renderPayouts()}</TabsContent>
                 <TabsContent value="categories">{renderCategories()}</TabsContent>
+                <TabsContent value="user-analysis">{renderUserAnalysis()}</TabsContent>
                 <TabsContent value="settings">{renderSettings()}</TabsContent>
               </div>
             </main>
