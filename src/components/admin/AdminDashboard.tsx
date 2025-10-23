@@ -1614,6 +1614,121 @@ export const AdminDashboard: React.FC = () => {
     </div>
   )
 
+  const addContact = async () => {
+    const name = String(contactForm.name || '').trim()
+    const phone = String(contactForm.phone || '').trim()
+    const user_type = String(contactForm.user_type || 'client')
+    if (!name) { toast({ title: 'Missing name', variant: 'destructive' }); return }
+    if (!phone) { toast({ title: 'Missing phone', variant: 'destructive' }); return }
+    try {
+      const insertRow: any = { name, phone, user_type }
+      const { data, error } = await supabase.from('contacts').insert([insertRow]).select('*').limit(1).maybeSingle()
+      if (error) throw error
+      const newRow = data || insertRow
+      setContacts(cs => [newRow, ...cs])
+      setContactForm({ name: '', phone: '', user_type: 'client' })
+      toast({ title: 'Contact added' })
+    } catch (err) {
+      console.warn('Failed to add contact', err)
+      toast({ title: 'Error', description: 'Failed to add contact', variant: 'destructive' })
+    }
+  }
+
+  const deleteContact = async (id: any) => {
+    if (!confirm('Delete contact?')) return
+    try {
+      if (id == null) throw new Error('Missing id')
+      const { error } = await supabase.from('contacts').delete().eq('id', id)
+      if (error) throw error
+      setContacts(cs => cs.filter(c => (c.id || c.contact_id) !== id))
+      toast({ title: 'Deleted' })
+    } catch (err) {
+      console.warn('Delete contact failed', err)
+      toast({ title: 'Error', description: 'Failed to delete contact', variant: 'destructive' })
+    }
+  }
+
+  const renderUserAnalysis = () => (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-foreground">User analysis</h1>
+        <Badge variant="secondary">{contacts.length}</Badge>
+      </div>
+
+      <Card className="bg-card border-border">
+        <CardHeader>
+          <CardTitle className="text-foreground">Contacts</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div>
+              <Label htmlFor="contactName">Name</Label>
+              <Input id="contactName" value={contactForm.name} onChange={(e)=>setContactForm(f=>({...f, name: e.target.value}))} className="bg-input border-border" />
+            </div>
+            <div>
+              <Label htmlFor="contactPhone">Phone</Label>
+              <Input id="contactPhone" value={contactForm.phone} onChange={(e)=>setContactForm(f=>({...f, phone: e.target.value}))} className="bg-input border-border" />
+            </div>
+            <div>
+              <Label htmlFor="contactType">Type</Label>
+              <Select value={contactForm.user_type} onValueChange={(v)=>setContactForm(f=>({...f, user_type: v}))}>
+                <SelectTrigger className="bg-input border-border"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="client">Client</SelectItem>
+                  <SelectItem value="trainer">Trainer</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <Button onClick={addContact}>Add Contact</Button>
+            <Button variant="ghost" onClick={()=>setContactForm({ name: '', phone: '', user_type: 'client' })}>Reset</Button>
+          </div>
+
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full table-auto border-collapse">
+              <thead>
+                <tr className="text-left text-sm text-muted-foreground">
+                  <th className="p-2">Name</th>
+                  <th className="p-2">Phone</th>
+                  <th className="p-2">Type</th>
+                  <th className="p-2">Added</th>
+                  <th className="p-2">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.map((c:any, idx:number) => (
+                  <tr key={(c.id||c.contact_id||idx)} className="border-t">
+                    <td className="p-2">{c.name || '-'}</td>
+                    <td className="p-2">{c.phone || '-'}</td>
+                    <td className="p-2">{String(c.user_type || c.type || 'client')}</td>
+                    <td className="p-2">{c.created_at ? new Date(c.created_at).toLocaleDateString() : '-'}</td>
+                    <td className="p-2">
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={()=>deleteContact(c.id || c.contact_id)}>Delete</Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {contacts.length === 0 && (
+              <div className="mt-4">
+                <Card className="bg-card border-border">
+                  <CardContent className="p-6">
+                    <div className="text-sm text-muted-foreground">No contacts found. Use the form above to add external contacts.</div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+
+    </div>
+  )
+
   const renderSettings = () => (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-foreground">System Settings</h1>
