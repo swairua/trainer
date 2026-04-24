@@ -1584,7 +1584,7 @@ export const ClientDashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <div className="sticky top-0 z-40 bg-background border-b border-border">
-        <div className="container max-w-md mx-auto flex justify-end items-center gap-1 sm:gap-2 p-2 sm:p-4">
+        <div className="container max-w-md mx-auto flex justify-end items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2">
           <Button
             variant="ghost"
             size="sm"
