@@ -1196,7 +1196,35 @@ export const ClientDashboard: React.FC = () => {
   }
 
   const renderScheduleContent = () => {
-    if (!bookingsLoading && bookings.length === 0) {
+    // Show loading state while fetching bookings
+    if (bookingsLoading) {
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 px-1">
+            <Button variant="ghost" size="sm" onClick={() => navigate('/client/home')} className="-ml-2 h-8">
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <h1 className="text-base sm:text-2xl font-bold text-foreground">My Sessions</h1>
+          </div>
+          <div className="space-y-4">
+            {[...Array(3)].map((_, i) => (
+              <Card key={i} className="bg-card border-border">
+                <CardContent className="p-3 sm:p-4">
+                  <div className="space-y-3">
+                    <Skeleton className="h-4 w-1/3" />
+                    <Skeleton className="h-3 w-1/2" />
+                    <Skeleton className="h-8 w-full" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    // Show empty state when no bookings loaded
+    if (bookings.length === 0) {
       return (
         <div className="space-y-4">
           <div className="flex items-center gap-2 px-1">
