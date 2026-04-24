@@ -263,6 +263,8 @@ export const ClientDashboard: React.FC = () => {
       setBookings([])
       setPendingSessionStart(null)
       setPendingSessionConfirm(null)
+    } finally {
+      setBookingsLoading(false)
     }
   }, [user?.id])
 
