@@ -263,6 +263,8 @@ export const ClientDashboard: React.FC = () => {
       setBookings([])
       setPendingSessionStart(null)
       setPendingSessionConfirm(null)
+    } finally {
+      setBookingsLoading(false)
     }
   }, [user?.id])
 
@@ -1196,7 +1198,35 @@ export const ClientDashboard: React.FC = () => {
   }
 
   const renderScheduleContent = () => {
-    if (!bookingsLoading && bookings.length === 0) {
+    // Show loading state while fetching bookings
+    if (bookingsLoading) {
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 px-1">
+            <Button variant="ghost" size="sm" onClick={() => navigate('/client/home')} className="-ml-2 h-8">
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <h1 className="text-base sm:text-2xl font-bold text-foreground">My Sessions</h1>
+          </div>
+          <div className="space-y-4">
+            {[...Array(3)].map((_, i) => (
+              <Card key={i} className="bg-card border-border">
+                <CardContent className="p-3 sm:p-4">
+                  <div className="space-y-3">
+                    <Skeleton className="h-4 w-1/3" />
+                    <Skeleton className="h-3 w-1/2" />
+                    <Skeleton className="h-8 w-full" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    // Show empty state when no bookings loaded
+    if (bookings.length === 0) {
       return (
         <div className="space-y-4">
           <div className="flex items-center gap-2 px-1">
@@ -1522,6 +1552,27 @@ export const ClientDashboard: React.FC = () => {
                 {groupedByStatus.cancelled.map(b => renderBookingCard(b, false))}
               </div>
             )}
+
+            {Object.values(groupedByStatus).every(arr => arr.length === 0) && (
+              <div className="space-y-3">
+                <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 relative py-3">
+                  <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground text-[10px]">explore</Badge>
+                  <AlertCircle className="h-4 w-4 text-blue-600" />
+                  <AlertDescription className="text-blue-800 dark:text-blue-200">
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-semibold text-sm">No sessions yet</p>
+                        <p className="text-xs mt-0.5">Book a session with a trainer</p>
+                      </div>
+                      <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 h-8 text-xs" onClick={() => navigate('/client/explore')}>
+                        <Compass className="h-3 w-3 mr-1" />
+                        Explore
+                      </Button>
+                    </div>
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -1533,7 +1584,7 @@ export const ClientDashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <div className="sticky top-0 z-40 bg-background border-b border-border">
-        <div className="container max-w-md mx-auto flex justify-end items-center gap-1 sm:gap-2 p-2 sm:p-4">
+        <div className="container max-w-md mx-auto flex justify-end items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2">
           <Button
             variant="ghost"
             size="sm"

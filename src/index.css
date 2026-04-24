@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 145 100% 97%;
     --foreground: 0 0% 13%;
 
-    --card: 0 0% 98%;
+    --card: 145 80% 95%;
     --card-foreground: 0 0% 13%;
 
     --popover: 0 0% 100%;
@@ -65,10 +65,10 @@
   }
 
   .dark {
-    --background: 0 0% 7%;
+    --background: 145 30% 12%;
     --foreground: 0 0% 88%;
 
-    --card: 0 0% 17%;
+    --card: 145 40% 20%;
     --card-foreground: 0 0% 88%;
 
     --popover: 0 0% 17%;
