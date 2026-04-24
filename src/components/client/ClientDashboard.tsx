@@ -1552,6 +1552,27 @@ export const ClientDashboard: React.FC = () => {
                 {groupedByStatus.cancelled.map(b => renderBookingCard(b, false))}
               </div>
             )}
+
+            {Object.values(groupedByStatus).every(arr => arr.length === 0) && (
+              <div className="space-y-3">
+                <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 relative py-3">
+                  <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground text-[10px]">explore</Badge>
+                  <AlertCircle className="h-4 w-4 text-blue-600" />
+                  <AlertDescription className="text-blue-800 dark:text-blue-200">
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-semibold text-sm">No sessions yet</p>
+                        <p className="text-xs mt-0.5">Book a session with a trainer</p>
+                      </div>
+                      <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 h-8 text-xs" onClick={() => navigate('/client/explore')}>
+                        <Compass className="h-3 w-3 mr-1" />
+                        Explore
+                      </Button>
+                    </div>
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
           </div>
         )}
       </div>
